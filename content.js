@@ -91,21 +91,20 @@ async function rewriteTextElements(targetLevel, apiKey) {
     }
 }
 
-// Enhanced text rewriting with better error handling and quotation preservation
+// Enhanced text rewriting with better error handling
 async function rewriteTextWithOpenAI(text, targetLevel, apiKey) {
     // Clean the text for processing
     const cleanText = text.trim().replace(/\s+/g, ' ').substring(0, 2000);
     
     const prompt = `Rewrite the following text to match CEFR level ${targetLevel} English. 
     
-CRITICAL RULES:
+IMPORTANT INSTRUCTIONS:
 - Keep the exact same meaning and context
 - Change only vocabulary and sentence structure to match ${targetLevel} level
 - Maintain the original tone and style
 - Return ONLY the rewritten text, no explanations
 - Preserve any proper nouns, names, or technical terms
 - Keep the same overall length
-- DO NOT CHANGE any text that appears within quotation marks ("..."). Keep quoted text exactly as it appears in the original.
 
 CEFR ${targetLevel} Guidelines: ${getLevelGuidelines(targetLevel)}
 
@@ -125,7 +124,7 @@ Rewritten text:`;
                 messages: [
                     {
                         role: 'system',
-                        content: `You are a professional text rewriter that adapts content to specific CEFR English levels while preserving exact meaning, tone, and context. You MUST preserve all text within quotation marks exactly as it appears in the original, without any changes.`
+                        content: 'You are a professional text rewriter that adapts content to specific CEFR English levels while preserving exact meaning, tone, and context.'
                     },
                     {
                         role: 'user',
